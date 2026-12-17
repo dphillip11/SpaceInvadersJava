@@ -24,7 +24,7 @@ public class PlayPanel extends JPanel {
 
     public PlayPanel(PlayState playState) {
         m_playState = playState;
-        background = new ImageIcon("X:/SpaceInvadersJava/src/main/resources/images/space.jpg").getImage();
+        background = new ImageIcon(getClass().getResource("/images/space.jpg")).getImage();
         float scale = (float) Constants.screenWidth / background.getWidth(null);
         background = ImageUtils.scaleImage(background, Constants.screenWidth,
                 (int) (background.getHeight(null) * scale));

@@ -6,13 +6,13 @@ import SpaceEvaders.CommonState.Variables;
 import SpaceEvaders.Systems.EventsSystem.EventType;
 
 import javax.sound.sampled.*;
-import java.io.File;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
 public class AudioManager extends PlayEventListener {
-    private static final String SOUND_FOLDER = "X:/SpaceInvadersJava/src/main/resources/sounds/SFX/";
     private static final Map<EventType, Clip> soundCache = new HashMap<>();
 
     public AudioManager() {
@@ -35,8 +35,11 @@ public class AudioManager extends PlayEventListener {
     }
 
     private void cacheSound(EventType event, String soundFileName) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        File soundFile = new File(SOUND_FOLDER + soundFileName);
-        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(soundFile);
+        byte[] bytes;
+        try (InputStream stream = getClass().getResourceAsStream("/sounds/SFX/" + soundFileName)) {
+            bytes = stream.readAllBytes();
+        }
+        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new ByteArrayInputStream(bytes));
         Clip clip = AudioSystem.getClip();
         clip.open(audioInputStream);
         soundCache.put(event, clip);
