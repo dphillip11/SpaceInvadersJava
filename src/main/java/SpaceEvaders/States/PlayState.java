@@ -2,7 +2,6 @@ package SpaceEvaders.States;
 
 import java.util.List;
 
-import org.yaml.snakeyaml.tokens.ValueToken;
 
 import java.util.ArrayList;
 import java.util.Iterator;

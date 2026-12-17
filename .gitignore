@@ -31,13 +31,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-mvnw
-
-.mvn/
-
-src/main/resources/images/small/
-
-src/main/resources/images/large/
-
-src/main/resources/images/medium/
